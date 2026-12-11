@@ -1,7 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@600&display=swap");
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", system-ui, sans-serif;
+  --font-raleway: "Raleway", system-ui, sans-serif;
 
   /* Headings */
   --text-h1: 36px;
@@ -48,7 +50,7 @@
 
   /* Small */
   --text-button: 14px;              /* check */
-  --text-button--line-height: 20px; /* check */
+  --text-button--line-height: 17px; /* Figma medium button: 33px tall = 8 + 17 + 8 */
   --text-button--font-weight: 700;  /* check */
 
   --text-caption: 12px;             /* check */
@@ -59,4 +61,13 @@
   --color-nav: #1e1c4b;
   --color-nav-border: #4a3fa3;
   --color-accent: #6c4cf1;
+  --color-page: #0a0a1a;
+}
+
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+    background-color: var(--color-page);
+  }
 }

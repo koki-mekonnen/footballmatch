@@ -9,11 +9,6 @@
 import { useState } from "react";
 import NavBar from "./components/NavBar";
 import type { Page } from "./components/NavBar";
-import Button from "./components/Button";
-
-const colors = ["primary", "secondary"] as const;
-const variants = ["filled", "outlined", "text"] as const;
-const sizes = ["medium", "large", "mobileLarge"] as const;
 import "./App.css";
 
 export default function App() {

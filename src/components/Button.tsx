@@ -31,7 +31,7 @@ type IconButtonProps = BaseProps & {
 type Props = LabelButtonProps | IconButtonProps;
 
 const base =
-  "inline-flex items-center justify-center rounded-lg text-button uppercase " +
+  "inline-flex items-center justify-center text-button uppercase " +
   "transition cursor-pointer " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary " +
   "disabled:cursor-not-allowed disabled:opacity-40";
@@ -80,10 +80,12 @@ export default function Button(props: Props) {
   } = props;
 
   const iconOnly = variant === "iconFilled" || variant === "iconOutlined";
+  // Default radius, unless the caller passes their own rounded-* class
+  const radius = /(^|\s)rounded/.test(className) ? "" : "rounded-lg";
 
   return (
     <button
-      className={`${base} ${colorStyles[color][variant]} ${sizeStyles[size]} ${className}`}
+      className={`${base} ${radius} ${colorStyles[color][variant]} ${sizeStyles[size]} ${className}`}
       {...rest}
     >
       {icon && (
